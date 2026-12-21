@@ -39,7 +39,7 @@ Progress:
 
 ## Gotchas
 
-- Northwind has no backend. "Saved" and "sent" mean the fake API in `src/lib/api.ts`. Record that as a decision.
+- Northwind has a backend, but only on the Vite dev server (`src/server/`), and its data lives in memory and resets on restart. "Saved" and "sent" mean a request through `src/lib/api.ts`. Record that limit as a decision.
 - Name, email, phone and address are personal data under GDPR. Say so in the non-functional requirements even when the data only goes to fixtures.
 - When unsure, choose the smaller scope and the stricter validation.
 - Do not renumber criteria once a later phase refers to them. Tests and release notes use these IDs.

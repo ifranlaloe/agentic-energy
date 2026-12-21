@@ -48,6 +48,6 @@ Progress:
 ## Gotchas
 
 - Use a well-maintained library for solved problems such as authentication, password hashing, sessions and validation. Name it, pin its exact version and record why in the design.
-- Keep all data access behind `src/lib/api.ts`. Replacing the fake API with real HTTP should then touch one file.
+- Keep all browser data access behind `src/lib/api.ts`. A new endpoint goes in `src/server/routes.ts` and takes the customer id from the session.
 - `Field` renders its `error` text but sets neither `aria-invalid` nor `aria-describedby`. A design that adds validation must change `Field`, and `Field` is shared. List every page that uses it under risks.
 - `useAsync` runs once on mount. It does not suit submit actions. Design an explicit submit handler with a submitting state instead of reusing it.

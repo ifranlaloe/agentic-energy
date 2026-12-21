@@ -36,7 +36,7 @@ Find real defects and prove them with a run, not an opinion. Never edit producti
 ## Gotchas
 
 - A clean scan does not mean secure. The scanner cannot see missing validation, so step 3 is the real review.
-- No backend does not mean no risk. Input rendered back into the page is still an injection path, and client-side validation is not a security control.
+- Client-side validation is not a security control. The backend must check identity and input on every route, and input rendered back into the page is still an injection path.
 - Do not inflate severity. A finding without an attacker action and an impact is a note, not a finding.
 - Do not report style or maintainability here.
 - Judge what the change introduces or touches. Record anything else as a Pre-existing note. A pre-existing note never blocks release.

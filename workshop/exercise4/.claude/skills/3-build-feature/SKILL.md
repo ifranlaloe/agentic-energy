@@ -56,7 +56,7 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - Test pure logic such as validators and formatters directly. Test components the way a user does: render, act, assert what is visible.
 - Query by role and label, never by class name or test id.
 - Cover the unhappy paths and the boundaries of every criterion, not only the happy path. `references/test-patterns.md` lists the input cases.
-- The fake API waits 200 to 250 ms. Use `findBy*` queries or fake timers. Never sleep.
+- Client tests mock `src/lib/api.ts` with `vi.mock` and use `findBy*` queries. Backend tests call the app through `src/server/testing/apiTestClient.ts`. Never sleep.
 - Assert on behaviour, not implementation. No whole-page snapshots.
 - Never throw in a test. Use assertions. Never commit `.only` or `.skip`.
 - Each test sets up its own state and uses meaningful data such as `emma@example.com`.

@@ -32,8 +32,8 @@ Zero test coverage (count the `.test.` and `.spec.` files, their absence is a fi
 
 ### Security
 
-`dangerouslySetInnerHTML`, unvalidated or unsanitised user input written to state or rendered, sensitive values hardcoded in source, unsafe `eval` or `Function`, third-party dependencies with known risk patterns, personal data logged or stored in the browser. The absence of a backend does not raise the score. It only limits the attack surface.
+`dangerouslySetInnerHTML`, unvalidated or unsanitised user input written to state or rendered, sensitive values hardcoded in source, unsafe `eval` or `Function`, third-party dependencies with known risk patterns, personal data logged or stored in the browser. The backend counts: missing server-side validation, access control and abuse limits are findings.
 
 ### Architecture
 
-Tight coupling between data shape and UI rendering, page components that do too much, repeated inline logic that belongs in a shared utility or component, missing loading or error states for async operations, a fake API layer that would need significant rework to replace with a real backend, business logic mixed into view components.
+Tight coupling between data shape and UI rendering, page components that do too much, repeated inline logic that belongs in a shared utility or component, missing loading or error states for async operations, a backend that cannot be deployed on its own or keeps its data only in memory, business logic mixed into view components.
