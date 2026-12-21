@@ -19,7 +19,7 @@ Evidence that each requirement holds, not a coverage number. `3-build-feature` w
 ## Procedure
 
 1. Tests run with `npm test`. Vitest, Testing Library and jsdom are already configured (see `docs/adr/0001-test-stack.md`).
-2. Delegate the audit to the `test-auditor` subagent. It runs in its own context on a different model than the builder, so the tests are not checked by the agent that wrote them. Give it the slug. It finds missing negative and boundary cases, fills the gaps, runs a mutation check per criterion and walks `references/accessibility-checklist.md`.
+2. Delegate the audit to the `test-auditor` subagent. It runs in its own context on a different model than the builder, so the tests are not checked by the agent that wrote them. Give it the slug. It finds missing negative and boundary cases, fills the gaps, runs a mutation check per criterion with `scripts/mutate.mjs` and walks `references/accessibility-checklist.md`.
 3. Do not take its report on trust. Run both checks yourself and fix until both pass:
 
    ```
@@ -27,7 +27,7 @@ Evidence that each requirement holds, not a coverage number. `3-build-feature` w
    node .claude/skills/4-verify-tests/scripts/trace.mjs <slug>
    ```
 
-4. Every mutation that no test caught is a gap. Add the missing test, or send it back to `3-build-feature`.
+4. Every mutation that `mutate.mjs` reports as NOT CAUGHT is a gap. Add the missing test, or send it back to `3-build-feature`.
 5. Append `assets/test-report-section.md` to `docs/plans/<slug>.md` and fill it with your own command output and the auditor's mutation and accessibility results. Do not edit other sections.
 
 ## Gotchas

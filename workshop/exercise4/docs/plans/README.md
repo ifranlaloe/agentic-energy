@@ -9,6 +9,8 @@ Two files next to the plan are written by the harness, not the agent, and the ag
 | `<slug>.changed-files.txt` | `record-change.mjs` hook, on every edit | Every file changed for this plan. The review scope |
 | `<slug>.gates.txt` | `run-gates.mjs` hook, when the agent stops | The gate results with a timestamp |
 
+The `test-auditor` also leaves `<slug>.mutations.json` here, the list of mutations it ran with `mutate.mjs`.
+
 | Section | Appended by | Gate |
 |---|---|---|
 | Requirements | `1-plan-requirements` | Validator passes |

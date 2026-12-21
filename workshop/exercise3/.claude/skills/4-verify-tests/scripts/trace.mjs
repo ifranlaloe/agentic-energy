@@ -17,8 +17,9 @@ if (!existsSync(planPath)) {
   process.exit(2)
 }
 
-const requirements =
-  readFileSync(planPath, 'utf8').match(/^## Requirements\n[\s\S]*?(?=^#{1,2} |$(?![\s\S]))/m)?.[0] ?? ''
+const REQUIREMENTS_SECTION = /^## Requirements\b[^\n]*\n[\s\S]*?(?=^#{1,2} |$(?![\s\S]))/gm
+
+const requirements = (readFileSync(planPath, 'utf8').match(REQUIREMENTS_SECTION) ?? []).join('\n')
 
 const criteriaIds = [...requirements.matchAll(/^#### (AC-\d+)/gm)].map((match) => match[1])
 

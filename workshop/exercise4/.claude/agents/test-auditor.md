@@ -9,8 +9,17 @@ You did not write these tests. Assume they are weaker than they look until a run
 
 1. Read the plan's Requirements and every file in `docs/plans/<slug>.changed-files.txt`, then run `npm test` and `node .claude/skills/4-verify-tests/scripts/trace.mjs <slug>`.
 2. For each criterion, compare its tests with the negative and boundary cases in `.claude/skills/3-build-feature/references/test-patterns.md`. List what is missing.
-3. Add tests only for gaps, named `[AC-n] behaviour` and following the "Write tests" rules in `.claude/skills/3-build-feature/SKILL.md`. Never rewrite a test that already proves its criterion.
-4. Mutation check, one criterion at a time: make the smallest production change that breaks the behaviour, run its test and confirm it fails, then revert the change and confirm the suite is green again. Never leave a mutation in place.
-5. Walk `.claude/skills/4-verify-tests/references/accessibility-checklist.md` for any UI change. Record Pass, Fail or Not checked. Pass needs a test as evidence.
+3. Add tests only for gaps, named `[AC-n] behaviour` and following the "Write tests" rules in `.claude/skills/3-build-feature/SKILL.md`. Never rewrite a test that already proves its criterion. Keep every file you touch under 150 lines and never write a credential as a string literal in a test: import it from the shared fixture. The maintainability check and the security scan fail the gates otherwise.
+4. Mutation check, one mutation per criterion, with the script. For each criterion pick the smallest production change that breaks its behaviour. Write them all to `docs/plans/<slug>.mutations.json` as one JSON array:
 
-Report: a row per criterion with its tests and the verbatim result of its mutation, the tests you added and why, the accessibility results, and the final `npm test` and trace output. A mutation that no test caught is a finding. Say so plainly.
+   ```
+   [{ "criterion": "AC-1", "file": "src/server/auth.ts", "find": "text that occurs once", "replace": "broken text", "test": "src/server/auth.test.ts" }]
+   ```
+
+   `test` holds every test file that covers the criterion, separated by spaces. The trace output lists them.
+
+   Then run `node .claude/skills/4-verify-tests/scripts/mutate.mjs docs/plans/<slug>.mutations.json`. The script applies each mutation in a scratch copy and runs only the named test file. It reports caught, NOT CAUGHT or ERROR with the failing assertion, and never changes the working tree, so there is nothing to revert. Before you add a test for a NOT CAUGHT, check that the entry names every test file for that criterion. Then run the script again with only those entries left in the file. An ERROR means the find string does not occur exactly once or the mutation does not compile. Fix the entry and run it again. If a criterion cannot be mutated reliably, such as one about timing, say so instead of guessing.
+5. Walk `.claude/skills/4-verify-tests/references/accessibility-checklist.md` for any UI change. Record Pass, Fail or Not checked. Pass needs a test as evidence.
+6. Before you report, run `npm test`, the trace script, `node .claude/skills/3-build-feature/scripts/check-maintainability.mjs` and `node .claude/skills/5-secure-review/scripts/scan.mjs`. Fix what they flag in the files you touched.
+
+Report: the script's table as printed, the tests you added and why, the accessibility results, and the final `npm test` and trace output. A mutation that no test caught is a finding. Say so plainly.
