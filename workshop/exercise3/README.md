@@ -15,7 +15,15 @@ claude
 
 Type this prompt:
 
-> Replace the fake API with a small backend that runs next to the app with `npm run dev`. Customers log in and see only their own contract, and the backend checks every action they take. Fix the security findings in `docs/reviews/2026-12-21-code-review.md`. Seed one demo customer and tell me the login when you are done.
+```text
+As a customer, I want to log in and see only my own contract, so that my details stay private.
+
+Done when:
+- the fake API is replaced by a small backend that runs next to the app with `npm run dev`
+- every action I take is checked on the backend
+- the security findings in `docs/reviews/2026-12-21-code-review.md` are fixed
+- there is a demo customer I can log in with, and you tell me the login
+```
 
 The agent plans and designs the change, then asks you up to four questions about what the customer should see or do. Answer them. After that it builds, tests, security-reviews, scores and release-checks the change by itself, which takes a while.
 
@@ -35,7 +43,9 @@ Look in the file or folder of the layer named in brackets. See the table below.
 
 When the agent reports, run `npm run dev`, log in as the demo customer and try the app. Then type:
 
-> Let customers submit their meter reading and see their reading history.
+```text
+As a customer, I want to submit my meter reading and see my reading history, so that I can keep track of how much energy I use.
+```
 
 Answer its questions again. Compare the second plan with the first.
 

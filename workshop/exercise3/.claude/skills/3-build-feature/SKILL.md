@@ -20,14 +20,15 @@ Build exactly what the design says, in small verified slices.
 
 1. Append `assets/build-log-section.md` to `docs/plans/<slug>.md`. You may keep updating your own section while you build. Do not edit other sections.
 2. Re-read the criteria and the design's traceability table. Build in this order: types and data, pure logic, hooks and API, UI, wiring (route in `src/App.tsx`, link in `SiteHeader`).
-3. Work one criterion at a time, test first:
+3. Before you install any library for a solved problem, delegate to the `dependency-reviewer` subagent with the package, the version and what you need it for. Install only on an Approve verdict, with `--save-exact`. Then run `npm audit --omit=dev` and remove the package if a Critical or High advisory shows. Record the verdict in the build log under New dependencies.
+4. Work one criterion at a time, test first:
    - write the test for the criterion, named `[AC-n] behaviour`, and run `npm test` to see it fail for the right reason
    - implement until it passes. The typecheck hook runs on every edit. Fix every error before continuing
    - `npm run format`
    - `node .claude/skills/3-build-feature/scripts/check-maintainability.mjs`, then fix every finding and run it again
    - update the build log row for that criterion with its test file
-4. If the design cannot be followed, take the closest safe alternative that still meets the criteria and record the deviation and the reason in the build log. Never deviate silently.
-5. Run `npm test` for the whole suite. Report each criterion as met or not met, with the file that implements it and the test that proves it.
+5. If the design cannot be followed, take the closest safe alternative that still meets the criteria and record the deviation and the reason in the build log. Never deviate silently.
+6. Run `npm test` for the whole suite. Report each criterion as met or not met, with the file that implements it and the test that proves it.
 
 Read `references/test-patterns.md` before writing the first test. Read `references/forms-and-validation.md` before building any form. Read `references/maintainability.md` when a slice grows past one screen or a component starts doing two jobs.
 
@@ -69,4 +70,4 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - A page that is not registered in `src/App.tsx` and linked from `SiteHeader` is unreachable.
 - A hook records every file you change in `docs/plans/<slug>.changed-files.txt`, and the security review and release check use that as their scope. Still list each file in the build log; a mismatch is flagged.
 - In a fix round, add a `### Fix round n` subsection to your build log with the failure, the cause and the change. Never rewrite earlier rows.
-- Use a library for a solved problem instead of writing it yourself. Before installing one, delegate to the `dependency-reviewer` subagent with the package, the version and what you need it for. Install only on an Approve verdict, with `--save-exact`. Then run `npm audit --omit=dev` and remove the package if a Critical or High advisory shows. Record the verdict in the build log under New dependencies.
+- Use a library for a solved problem instead of writing it yourself, and vet it first as step 3 says.
