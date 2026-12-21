@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const TEST_FILE = /\.(test|spec)\.[jt]sx?$/
+const DISABLED_TEST = /\.(only|skip|todo|fails|skipIf|runIf)\s*\(|\bx(it|test|describe)\s*\(/
 const slug = process.argv[2]
 
 if (!slug) {
@@ -28,13 +29,22 @@ const testFiles = ['src', 'tests']
 
 const testSources = testFiles.map((file) => ({ file, source: readFileSync(file, 'utf8') }))
 
+const titledTest = (id) => new RegExp(`\\b(it|test|describe)\\s*\\(\\s*['"\`][^'"\`\\n]*\\[${id}\\]`)
+
+const disabledTests = testSources.flatMap(({ file, source }) =>
+  source
+    .split('\n')
+    .flatMap((line, index) => (DISABLED_TEST.test(line) ? [`${file}:${index + 1}`] : []))
+)
+
 const rows = criteriaIds.map((id) => ({
   id,
-  files: testSources.filter(({ source }) => source.includes(`[${id}]`)).map(({ file }) => file),
+  files: testSources.filter(({ source }) => titledTest(id).test(source)).map(({ file }) => file),
 }))
 
 rows.forEach(({ id, files }) => console.log(`${id} | ${files.length ? files.join(', ') : 'UNTRACED'}`))
+disabledTests.forEach((location) => console.log(`DISABLED ${location} skipped, focused or expected-to-fail test`))
 
 const untraced = rows.filter(({ files }) => files.length === 0)
-console.log(`${rows.length - untraced.length}/${rows.length} criteria traced to a test`)
-process.exit(rows.length > 0 && untraced.length === 0 ? 0 : 1)
+console.log(`${rows.length - untraced.length}/${rows.length} criteria traced to a test title`)
+process.exit(rows.length > 0 && untraced.length === 0 && disabledTests.length === 0 ? 0 : 1)

@@ -11,10 +11,10 @@ const gates = [
   hasTestScript
     ? { name: 'tests', command: 'npm test --silent' }
     : { name: 'tests', missing: 'no "test" script in package.json' },
-  { name: 'maintainability', command: 'node .claude/skills/build-feature/scripts/check-maintainability.mjs' },
-  { name: 'security scan', command: 'node .claude/skills/secure-review/scripts/scan.mjs' },
+  { name: 'maintainability', command: 'node .claude/skills/3-build-feature/scripts/check-maintainability.mjs' },
+  { name: 'security scan', command: 'node .claude/skills/5-secure-review/scripts/scan.mjs' },
   slug
-    ? { name: 'traceability', command: `node .claude/skills/verify-tests/scripts/trace.mjs ${slug}` }
+    ? { name: 'traceability', command: `node .claude/skills/4-verify-tests/scripts/trace.mjs ${slug}` }
     : { name: 'traceability', missing: 'no slug given' },
 ]
 

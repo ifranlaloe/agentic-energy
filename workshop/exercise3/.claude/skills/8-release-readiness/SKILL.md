@@ -1,5 +1,5 @@
 ---
-name: release-readiness
+name: 8-release-readiness
 description: Decides whether a change is ready to ship by running the quality gates, walking the definition of done, classifying release risk, adding a changelog entry and proposing a version bump, and checking rollback. Gives a Ready or Not ready verdict with the fix for each blocker. Use before declaring work done, before handing off, or when asked if something is ready to release.
 metadata:
   version: "1.0"
@@ -14,14 +14,14 @@ metadata:
 Give an honest verdict and say how to fix every blocker.
 
 - Entry: the plan has Requirements, Design, Build log, Test report, Security review and Runbook sections. List any that are missing and give a Not ready verdict.
-- Exit: a Release readiness section in the plan with a verdict. When you are run again, rewrite your own section.
+- Exit: a Release readiness section in the plan with a verdict. When you are run again, append a new round. Never edit an earlier round.
 
 ## Procedure
 
 1. Run the gates and keep the output verbatim:
 
    ```
-   node .claude/skills/release-readiness/scripts/gates.mjs <slug>
+   node .claude/skills/8-release-readiness/scripts/gates.mjs <slug>
    ```
 
 2. Walk every row of `docs/standards/definition-of-done.md`. Mark each Pass or Fail and cite the artifact or output.
@@ -39,5 +39,6 @@ A gate that did not run, including `NOT CONFIGURED`, is a failure. Accessibility
 
 ## Gotchas
 
-- `git` is denied. Summarise changes from the build log, not from a diff.
+- `git` is denied. Summarise changes from `docs/plans/<slug>.changed-files.txt`, which the harness writes. Flag any file there that the build log does not mention.
+- Your gate run is not the last word. When you stop, the harness reruns the gates and writes `docs/plans/<slug>.gates.txt`. A Ready verdict that it contradicts sends you back to fix.
 - Do not hide a failed gate to reach a Go. Report it and say what would fix it.

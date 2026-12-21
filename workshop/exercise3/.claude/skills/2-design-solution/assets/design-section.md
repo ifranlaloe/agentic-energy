@@ -28,6 +28,12 @@
 | Reversibility | | |
 | New dependencies | | |
 
+### Functional review
+
+| Question asked | Answer | Chosen by |
+|---|---|---|
+| | | user or recommended default |
+
 ### Decision
 
 <Why A. State the trade-off that decided it.>

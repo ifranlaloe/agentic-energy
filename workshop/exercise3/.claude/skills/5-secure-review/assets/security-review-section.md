@@ -21,7 +21,7 @@ Verdict: Pass | Fail
 - Location: `file:line`
 - Attacker action:
 - Impact:
-- Evidence:
+- Proof: `[SEC-n]` test in `<file>`, or the command, with its actual output
 - Fix:
 - ASVS:
 

@@ -1,5 +1,5 @@
 ---
-name: build-feature
+name: 3-build-feature
 description: Implements the design in the plan one acceptance criterion at a time, writing each criterion's test first, following Northwind conventions, running typecheck, format and maintainability checks after every slice, and keeping a build log. Use when asked to implement, add, build or change a feature in the app.
 metadata:
   version: "1.0"
@@ -13,7 +13,7 @@ metadata:
 
 Build exactly what the design says, in small verified slices.
 
-- Entry: the plan has Requirements and Design sections. If not, use `plan-requirements` and `design-solution` first.
+- Entry: the plan has Requirements and Design sections. If not, use `1-plan-requirements` and `2-design-solution` first.
 - Exit: every criterion implemented with a passing `[AC-n]` test, `check-maintainability.mjs` reports no findings, build log complete.
 
 ## Procedure
@@ -24,7 +24,7 @@ Build exactly what the design says, in small verified slices.
    - write the test for the criterion, named `[AC-n] behaviour`, and run `npm test` to see it fail for the right reason
    - implement until it passes. The typecheck hook runs on every edit. Fix every error before continuing
    - `npm run format`
-   - `node .claude/skills/build-feature/scripts/check-maintainability.mjs`, then fix every finding and run it again
+   - `node .claude/skills/3-build-feature/scripts/check-maintainability.mjs`, then fix every finding and run it again
    - update the build log row for that criterion with its test file
 4. If the design cannot be followed, take the closest safe alternative that still meets the criteria and record the deviation and the reason in the build log. Never deviate silently.
 5. Run `npm test` for the whole suite. Report each criterion as met or not met, with the file that implements it and the test that proves it.
@@ -33,7 +33,7 @@ Read `references/test-patterns.md` before writing the first test. Read `referenc
 
 ## Write maintainable code
 
-The next developer should understand a change without asking you. `verify-scorecard` grades these same points.
+The next developer should understand a change without asking you. `6-verify-scorecard` grades these same points.
 
 - Name things for what they mean: `callbackRequest`, not `data`. A name that needs a comment is the wrong name.
 - Keep components under 150 lines and functions to one job.
@@ -67,5 +67,6 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - Format money with `formatEuro` from `src/lib/format.ts`. Never inline it.
 - Components in `src/components/ui/` take a `className` prop. Compose classes with `cn` from `src/lib/cn.ts`.
 - A page that is not registered in `src/App.tsx` and linked from `SiteHeader` is unreachable.
-- `git` is denied here. Track what you changed in the build log, because the security review and release check use it as their scope.
+- `git` is denied here. A hook records every file you change in `docs/plans/<slug>.changed-files.txt`, and the security review and release check use that as their scope. Still list each file in the build log; a mismatch is flagged.
+- In a fix round, add a `### Fix round n` subsection to your build log with the failure, the cause and the change. Never rewrite earlier rows.
 - Do not add dependencies. Solve it with the existing stack and record the decision in the build log.

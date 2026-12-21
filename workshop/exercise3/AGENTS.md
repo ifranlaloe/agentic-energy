@@ -27,7 +27,7 @@ It is used as a workshop exercise. Do not treat it as a production system.
 | `docs/standards/` | Definition of done and severity scale |
 | `docs/adr/` | Architecture decision records |
 | `docs/plans/` | One plan per change |
-| `.claude/` | The harness: settings, hook, subagent and skills |
+| `.claude/` | The harness: settings, hooks, subagents and skills |
 
 ## Pages
 
@@ -61,8 +61,8 @@ Styling uses Tailwind CSS v4. Brand colours are defined as `brand-*` (e.g. `bg-b
 
 ## How changes are delivered
 
-- A request to build, add or change a feature is delivered with the `deliver-feature` skill. It runs the skills in `.claude/skills/` in order: plan, design, build, verify, secure, scorecard, runbook, release.
+- A request to build, add or change a feature is delivered with the `deliver-feature` skill. It runs the numbered skills in `.claude/skills/` in order, `1-plan-requirements` to `8-release-readiness`.
 - Each skill appends its section to one plan per change, `docs/plans/<slug>.md`. Quality bars are in `docs/standards/`.
-- Never stop for approval. Choose the safest option that meets the request and record the decision in the plan. Ask the user only when the request cannot be interpreted at all.
+- Stop for the user once: the functional review in `2-design-solution`, with questions about what the customer sees or does. Never stop for approval and never ask a technical question. Choose the safest option that meets the request and record the decision in the plan.
 - Change files with the Edit and Write tools, not shell commands.
 - Never use `git`. It is denied.

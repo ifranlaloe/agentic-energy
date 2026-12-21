@@ -1,5 +1,5 @@
 ---
-name: operate-runbook
+name: 7-operate-runbook
 description: Writes an operational runbook for a feature before it is released with ownership, service levels, failure modes, detection, recovery, rollback, escalation and honest monitoring gaps, plus a blameless postmortem template. Use when a feature needs operating guidance before release, or when asked for a runbook, support notes or a postmortem.
 metadata:
   version: "1.0"

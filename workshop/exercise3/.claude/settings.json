@@ -1,5 +1,6 @@
 {
   "defaultMode": "acceptEdits",
+  "model": "sonnet",
   "permissions": {
     "allow": [
       "Bash(npm run dev*)",
@@ -13,7 +14,11 @@
       "Bash(node .claude/skills/*)"
     ],
     "deny": [
-      "Bash(git *)"
+      "Bash(git *)",
+      "Edit(.claude/**)",
+      "Edit(docs/standards/**)",
+      "Edit(docs/plans/*.changed-files.txt)",
+      "Edit(docs/plans/*.gates.txt)"
     ]
   },
   "hooks": {
@@ -24,6 +29,21 @@
           {
             "type": "command",
             "command": "node .claude/hooks/typecheck.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/record-change.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/run-gates.mjs",
+            "timeout": 300
           }
         ]
       }

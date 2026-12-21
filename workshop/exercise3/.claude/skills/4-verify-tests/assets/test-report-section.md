@@ -11,7 +11,7 @@
 
 ```
 npm test
-node .claude/skills/verify-tests/scripts/trace.mjs <slug>
+node .claude/skills/4-verify-tests/scripts/trace.mjs <slug>
 ```
 
 <Paste the real output.>

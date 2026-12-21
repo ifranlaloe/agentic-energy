@@ -6,3 +6,4 @@ dist
 .npm-cache
 .npm-cache
 .claude/.cc-writes
+.claude/state

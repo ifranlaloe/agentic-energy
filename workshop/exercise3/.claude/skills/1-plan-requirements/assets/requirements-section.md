@@ -27,3 +27,4 @@ Then <observable result>
 ### Assumptions and decisions
 
 - <ambiguity in the request> -> <safest choice made> because <reason>
+- <ambiguity about what the customer sees or does> -> <choice> because <reason> (functional)
