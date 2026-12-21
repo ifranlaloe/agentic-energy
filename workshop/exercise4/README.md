@@ -6,8 +6,14 @@ The Northwind app from exercise 3 with its foundation in place: customers log in
 
 ```bash
 npm install
+npx playwright-mcp install-browser chrome-for-testing
 npm run dev
 ```
+
+- `npm install` also installs the Playwright MCP server, which the agent uses to check its work in a browser.
+- The second command downloads the browser that server drives. Run it once, it takes about 600 MB on disk.
+
+Cannot download it? Skip the second command and use the Chrome already on your machine: in `.mcp.json`, change `"chromium"` to `"chrome"`.
 
 Open http://localhost:5173 and log in with `demo@northwind.example` / `Northwind-Demo-2026`. The backend runs inside `npm run dev` and keeps its data in memory, so a restart resets it.
 
@@ -16,6 +22,8 @@ Then start the agent in a second terminal:
 ```bash
 claude
 ```
+
+Type `/mcp` to check that `playwright` is connected.
 
 ## Exercise
 
@@ -35,7 +43,7 @@ The agent plans and designs the change, then asks you up to four questions about
 
 ## The harness
 
-The harness is the one from exercise 3: `AGENTS.md`, `.claude/` (settings, hooks, skills and subagents) and `docs/standards/`. See [SKILLS.md](SKILLS.md).
+The harness is the one from exercise 3: `AGENTS.md`, `.claude/` (settings, hooks, skills and subagents) and `docs/standards/`. See [SKILLS.md](SKILLS.md). Exercise 4 adds a browser: the `browser-checker` subagent drives Chrome through the Playwright MCP server and measures keyboard flow, focus, contrast and touch targets on every page the change touches.
 
 ## Where to look afterwards
 

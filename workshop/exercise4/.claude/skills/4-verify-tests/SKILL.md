@@ -36,4 +36,4 @@ Evidence that each requirement holds, not a coverage number. `3-build-feature` w
 - `trace.mjs` counts a criterion only when `[AC-n]` is in an `it`, `test` or `describe` title, and fails on any `.skip`, `.only`, `.todo` or `.fails`. Use a literal title, not a template, so it can see the ID.
 - Judge the `[AC-n]` tests here. A failing `*.security.test.*` proof belongs to `5-secure-review`.
 - Flag any test that breaks the "Write tests" rules in `3-build-feature`, and fix it.
-- "Not checked" is an honest result for items that need a browser or a screen reader. Do not mark an accessibility item Pass without evidence. Keyboard operation, labels, error announcement and focus are proven by tests.
+- The accessibility rows that need a browser belong to `4b-verify-in-browser`. Record them as "See Browser check". "Not checked" is an honest result for anything else that needs a screen reader. Do not mark an accessibility item Pass without evidence. Keyboard operation, labels, error announcement and focus are proven by tests.
