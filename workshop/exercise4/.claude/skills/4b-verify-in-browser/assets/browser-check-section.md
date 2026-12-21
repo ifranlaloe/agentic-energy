@@ -13,6 +13,12 @@ Result: Pass | Fail | Not applicable
 | Touch targets | `/login` | Pass | `checked` 9, `tooSmall` [] |
 | Console and network | `/login` | Pass | no errors, no failed request |
 
+### Screenshots
+
+| Route | Width | Screenshot |
+|---|---|---|
+| `/login` | 1280 | ![/login at 1280](../playwright/<slug>-login-1280.png) |
+
 ### Failures
 
 #### BC-1 <title>

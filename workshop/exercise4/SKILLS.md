@@ -9,7 +9,7 @@ One skill per phase of the software delivery lifecycle, each answering the quest
 | 2 Design | Is the approach sound and reversible? | `2-design-solution` | Design, with the user's functional answers, plus `docs/adr/` when needed | Every criterion mapped to files |
 | 3 Build | Is the work flowing to plan? | `3-build-feature` | Build log, with each criterion's test written first | Maintainability check clean and tests passing |
 | 4 Verify | Can we prove it works? | `4-verify-tests` | Test report, from the `test-auditor` subagent's audit | Every criterion traced to a passing, enabled test |
-| 4b Verify | Does it work for a real person in a real browser? | `4b-verify-in-browser` | Browser check, measured in Chrome by the `browser-checker` subagent | No Fail on a page the change touches |
+| 4b Verify | Does it work for a real person in a real browser? | `4b-verify-in-browser` | Browser check, measured in Chrome by the `browser-checker` subagent, with screenshots in `docs/playwright/` | No Fail on a page the change touches |
 | 5 Secure | What risk are we taking on? | `5-secure-review` | Security review, each finding proven by a failing test from `security-reviewer` | No open Critical, High or Medium |
 | 6 Verify | How good is what we built? | `6-verify-scorecard` | Scorecard | Informs the verdict |
 | 7 Operate | Can we run it and recover fast? | `7-operate-runbook` | Runbook | Every failure mode complete |

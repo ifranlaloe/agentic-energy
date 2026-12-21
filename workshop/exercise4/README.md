@@ -15,6 +15,8 @@ npm run dev
 
 Cannot download it? Skip the second command and use the Chrome already on your machine: in `.mcp.json`, change `"chromium"` to `"chrome"`.
 
+While the agent checks a page, a Chrome window opens so you can watch. On a machine without a display, add `"--headless"` to the `args` in `.mcp.json`.
+
 Open http://localhost:5173 and log in with `demo@northwind.example` / `Northwind-Demo-2026`. The backend runs inside `npm run dev` and keeps its data in memory, so a restart resets it.
 
 Then start the agent in a second terminal:
@@ -49,5 +51,6 @@ The harness is the one from exercise 3: `AGENTS.md`, `.claude/` (settings, hooks
 
 - `docs/plans/<feature>.md` shows every phase, every decision and every failed round, one file per prompt. `customer-login.md` is the run that built the foundation.
 - `docs/plans/<feature>.changed-files.txt` and `<feature>.gates.txt` were written by the harness, not the agent. Compare them with what the plan claims.
+- `docs/playwright/` has the screenshots the browser checker took, linked from the Browser check section of the plan.
 - `src/` and the `*.test.*` files show what was built and proven.
 - `CHANGELOG.md` shows the release notes.
