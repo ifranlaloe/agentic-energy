@@ -14,8 +14,6 @@
       "Bash(node .claude/skills/*)"
     ],
     "deny": [
-      "Bash(git *)",
-      "Edit(.claude/**)",
       "Edit(docs/standards/**)",
       "Edit(docs/plans/*.changed-files.txt)",
       "Edit(docs/plans/*.gates.txt)"
