@@ -1,10 +1,10 @@
 # SDLC skills
 
-One skill per phase of the software delivery lifecycle, each answering the question leadership asks at that phase. `deliver-feature` runs them all from a single request. Every skill reads the plan so far, appends one section to `docs/plans/<slug>.md` and passes an automated gate. The harness makes the technical decisions and records them in the plan. Skills follow the [Agent Skills](https://agentskills.io/specification) format and are named `<step>-<phase>-<capability>`, so the folder listing reads as the lifecycle.
+One skill per phase of the software delivery lifecycle, each answering the question leadership asks at that phase. `0-deliver-feature-orchestrator` runs them all from a single request. Every skill reads the plan so far, appends one section to `docs/plans/<slug>.md` and passes an automated gate. The harness makes the technical decisions and records them in the plan. Skills follow the [Agent Skills](https://agentskills.io/specification) format and are named `<step>-<phase>-<capability>`, so the folder listing reads as the lifecycle.
 
 | Step | Leadership question | Skill | Section appended to the plan | Gate |
 |---|---|---|---|---|
-| All | Can we go from idea to a safe, shippable change with no hand-holding? | `deliver-feature` | Runs the steps below | Verdict is Ready |
+| 0 Orchestrate | Can we go from idea to a safe, shippable change with no hand-holding? | `0-deliver-feature-orchestrator` | Runs steps 1 to 8 | Verdict is Ready |
 | 1 Plan | Are we building the right thing? | `1-plan-requirements` | Requirements | Validator passes |
 | 2 Design | Is the approach sound and reversible? | `2-design-solution` | Design, with the user's functional answers, plus `docs/adr/` when needed | Every criterion mapped to files |
 | 3 Build | Is the work flowing to plan? | `3-build-feature` | Build log, with each criterion's test written first | Maintainability check clean and tests passing |

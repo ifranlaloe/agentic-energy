@@ -1,5 +1,5 @@
 ---
-name: deliver-feature
+name: 0-deliver-feature-orchestrator
 description: Takes a feature request from idea to a release-ready change by running every SDLC skill in order on one plan, deciding and recording each technical choice itself, asking the user functional questions once at design, and fixing what the checks find. Use when asked to build, add or change a feature, or to deliver something end to end.
 metadata:
   version: "1.1"
