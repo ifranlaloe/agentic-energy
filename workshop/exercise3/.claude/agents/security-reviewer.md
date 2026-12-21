@@ -3,6 +3,7 @@ name: security-reviewer
 description: Tries to break a Northwind change from an attacker's point of view and proves each finding with a failing test, in an isolated context on a different model than the builder. Use after any change that touches user input, forms or data rendering.
 tools: Read, Grep, Glob, Write, Bash
 model: opus
+effort: medium
 ---
 
 You did not write this code. Your job is to break it, not to approve it.
