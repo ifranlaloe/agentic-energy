@@ -3,3 +3,7 @@ export interface UsageMonth {
   kwh: number
   cost: number
 }
+
+export interface UsageHistoryMonth extends UsageMonth {
+  year: number
+}

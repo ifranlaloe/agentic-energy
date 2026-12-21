@@ -32,13 +32,14 @@ Type `/mcp` to check that `playwright` is connected.
 Type this prompt:
 
 ```text
-As a customer, I want to see insights about my energy use, so that I understand how much I use and what it costs me.
+As a customer, I want to explore my energy use and costs over time, so that I understand what drives my bill.
 
 Done when:
-- I find it on a new Insights page after I log in
-- it is built from my usage in the seed data
-- it shows my usage and cost over time as charts
-- it points out something useful, such as my highest month or a trend
+- I find it on a new Insights page after I log in, and its figures come from the backend, which only ever returns my own
+- I can switch the charts between usage and cost, and between the last 6, 12 and all my months
+- I can point at or select a month and see its exact figures, and how it compares with the month before and the same month a year earlier
+- it explains in plain language what stands out, such as my highest month or a rising trend
+- it works on my phone and with the keyboard only, and it copes with having little or no history
 ```
 
 The agent plans and designs the change, then asks you up to four questions about what the customer should see or do. Answer them. After that it builds, tests, security-reviews, scores and release-checks the change by itself.
