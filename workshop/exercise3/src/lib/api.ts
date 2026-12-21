@@ -1,29 +1,17 @@
-/**
- * Fake in-process API client.
- *
- * Returns typed data with a short delay to simulate network behaviour.
- * There is no server – all data lives in src/data/.
- */
 import type { Offer } from '../data/offers'
 import type { Contract } from '../data/contract'
 import type { UsageMonth } from '../data/usage'
-import { offers as offersData } from '../data/offers'
-import { contract as contractData } from '../data/contract'
-import { recentUsage as usageData } from '../data/usage'
 
-const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
+const API_BASE = '/api'
 
-export async function getOffers(): Promise<Offer[]> {
-  await delay(250)
-  return offersData
+async function getJson<T>(path: string): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`)
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`)
+  return (await response.json()) as T
 }
 
-export async function getContract(): Promise<Contract> {
-  await delay(200)
-  return contractData
-}
+export const getOffers = () => getJson<Offer[]>('/offers')
 
-export async function getRecentUsage(): Promise<UsageMonth[]> {
-  await delay(200)
-  return usageData
-}
+export const getContract = () => getJson<Contract>('/contract')
+
+export const getRecentUsage = () => getJson<UsageMonth[]>('/usage')
