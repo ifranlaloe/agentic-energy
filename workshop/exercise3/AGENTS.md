@@ -7,7 +7,7 @@ It is used as a workshop exercise. Do not treat it as a production system.
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the app at http://localhost:5173 |
+| `npm run dev` | Start the app and its API at http://localhost:5173 |
 | `npm test` | Run the tests. One file: `npm test -- <file>` |
 | `npm run typecheck` | Typecheck. A hook also runs it after every TypeScript edit |
 | `npm run build` | Production build |
@@ -21,8 +21,9 @@ It is used as a workshop exercise. Do not treat it as a production system.
 | `src/components/ui/` | Reusable UI components: Button, Card, Badge, Field, Container, PageHeader, Skeleton, RadioCard |
 | `src/components/layout/` | SiteHeader, SiteFooter |
 | `src/components/offers/` | OfferCard, ComparisonTable, PlanFinder |
-| `src/data/` | Fixture data: offers (Flex, Zeker, Groen), contract, usage. Plan finder question copy in recommendation.ts |
-| `src/lib/` | api.ts (fake async API), useAsync.ts, format.ts, cn.ts, recommend.ts (plan finder logic) |
+| `src/data/` | Offers (Flex, Zeker, Groen), the contract and usage types, and the plan finder question copy in recommendation.ts |
+| `src/lib/` | api.ts (HTTP client for `/api`), useAsync.ts, format.ts, cn.ts, recommend.ts (plan finder logic) |
+| `src/server/` | The backend: Express app, routes and the in-memory store. The seed customer is in `data/customer.ts` |
 | `src/test/` | Test setup. Tests sit next to the code as `*.test.ts(x)` |
 | `docs/standards/` | Definition of done and severity scale |
 | `docs/adr/` | Architecture decision records |
@@ -40,9 +41,10 @@ It is used as a workshop exercise. Do not treat it as a production system.
 
 ## How data works
 
-The app uses a fake in-process API (`src/lib/api.ts`). There is no backend server.
-Data is defined in `src/data/` and the API functions return it after a short delay.
-To add or change data, edit the files in `src/data/`.
+The backend is an Express app on the Vite dev server under `/api`, mounted by `src/server/vitePlugin.ts`. It runs only with `npm run dev`. There is no separate server process and no database.
+Seed data is in `src/server/data/customer.ts`: one customer with a contract and six months of usage (kWh and cost). Offers come from `src/data/offers.ts`. The store (`src/server/store.ts`) keeps everything in memory, so a restart resets it.
+There is no login: every request is served as that one customer.
+The browser reaches the backend only through `src/lib/api.ts`. To add data or an endpoint, change the seed, the store and `src/server/routes.ts`, then add a function to `api.ts`.
 
 ## Components
 

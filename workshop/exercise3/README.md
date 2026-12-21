@@ -1,6 +1,6 @@
 # Northwind Energy – Agentic Harness
 
-The same Northwind app as before, now with a harness around the agent. The model is unchanged. The harness makes the safe, best-practice decisions for you.
+The same Northwind app as before, now with a harness around the agent and a small backend that serves one fixed customer, without login. The model is unchanged. The harness makes the safe, best-practice decisions for you.
 
 ## Quick start
 
@@ -19,7 +19,6 @@ Type this prompt:
 As a customer, I want to log in and see only my own contract, so that my details stay private.
 
 Done when:
-- the fake API is replaced by a small backend that runs next to the app with `npm run dev`
 - every action I take is checked on the backend
 - the security findings in `docs/reviews/exercise3-baseline-review.md` are fixed
 - there is a demo customer I can log in with, and you tell me the login
