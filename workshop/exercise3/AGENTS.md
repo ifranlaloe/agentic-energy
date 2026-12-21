@@ -20,9 +20,9 @@ It is used as a workshop exercise. Do not treat it as a production system.
 | `src/pages/` | One file per page (Home, Offers, Contract, Contact) |
 | `src/components/ui/` | Reusable UI components: Button, Card, Badge, Field, Container, PageHeader, Skeleton, RadioCard |
 | `src/components/layout/` | SiteHeader, SiteFooter |
-| `src/components/offers/` | OfferCard, ComparisonTable |
-| `src/data/` | Fixture data: offers (Flex, Zeker, Groen), contract, usage |
-| `src/lib/` | api.ts (fake async API), useAsync.ts, format.ts, cn.ts |
+| `src/components/offers/` | OfferCard, ComparisonTable, PlanFinder |
+| `src/data/` | Fixture data: offers (Flex, Zeker, Groen), contract, usage. Plan finder question copy in recommendation.ts |
+| `src/lib/` | api.ts (fake async API), useAsync.ts, format.ts, cn.ts, recommend.ts (plan finder logic) |
 | `src/test/` | Test setup. Tests sit next to the code as `*.test.ts(x)` |
 | `docs/standards/` | Definition of done and severity scale |
 | `docs/adr/` | Architecture decision records |
@@ -34,7 +34,7 @@ It is used as a workshop exercise. Do not treat it as a production system.
 | Route | Page |
 |---|---|
 | `/` | Home – brand hero, plan teasers, quick links |
-| `/offers` | Energy plans – compare Flex / Zeker / Groen, select a plan |
+| `/offers` | Energy plans – plan finder, compare Flex / Zeker / Groen, select a plan |
 | `/contract` | My contract – plan details, account info, usage |
 | `/contact` | Contact – form and contact information |
 

@@ -22,7 +22,7 @@ are not LTS and are rejected.
 | Platform | Setup | Uninstall |
 |---|---|---|
 | Windows | `.\setup-environment.ps1` | `.\uninstall-environment.ps1` |
-| macOS | `./setup-environment.sh` | Manual — see the README |
+| macOS | `./setup-environment.sh` | Manual — see `instructions/session1/README.md` |
 
 On macOS the script needs no sudo. Git comes from the Xcode Command Line Tools
 (`xcode-select --install`) or Homebrew; if neither is present the script stops
