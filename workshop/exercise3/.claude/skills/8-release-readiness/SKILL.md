@@ -39,6 +39,6 @@ A gate that did not run, including `NOT CONFIGURED`, is a failure. Accessibility
 
 ## Gotchas
 
-- `git` is denied. Summarise changes from `docs/plans/<slug>.changed-files.txt`, which the harness writes. Flag any file there that the build log does not mention.
+- Summarise changes from `docs/plans/<slug>.changed-files.txt`. The harness writes it, so it does not depend on what was committed or logged. Flag any file there that the build log does not mention.
 - Your gate run is not the last word. When you stop, the harness reruns the gates and writes `docs/plans/<slug>.gates.txt`. A Ready verdict that it contradicts sends you back to fix.
 - Do not hide a failed gate to reach a Go. Report it and say what would fix it.

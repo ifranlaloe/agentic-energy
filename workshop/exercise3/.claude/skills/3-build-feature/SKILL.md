@@ -67,6 +67,6 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - Format money with `formatEuro` from `src/lib/format.ts`. Never inline it.
 - Components in `src/components/ui/` take a `className` prop. Compose classes with `cn` from `src/lib/cn.ts`.
 - A page that is not registered in `src/App.tsx` and linked from `SiteHeader` is unreachable.
-- `git` is denied here. A hook records every file you change in `docs/plans/<slug>.changed-files.txt`, and the security review and release check use that as their scope. Still list each file in the build log; a mismatch is flagged.
+- A hook records every file you change in `docs/plans/<slug>.changed-files.txt`, and the security review and release check use that as their scope. Still list each file in the build log; a mismatch is flagged.
 - In a fix round, add a `### Fix round n` subsection to your build log with the failure, the cause and the change. Never rewrite earlier rows.
 - Do not add dependencies. Solve it with the existing stack and record the decision in the build log.

@@ -11,8 +11,6 @@ if (!existsSync(GATES_STALE)) process.exit(0)
 const slug = readFileSync(GATES_STALE, 'utf8').trim()
 rmSync(GATES_STALE)
 
-if (slug === 'unplanned') process.exit(0)
-
 const { status, stdout, stderr } = spawnSync(
   `node .claude/skills/8-release-readiness/scripts/gates.mjs ${slug}`,
   { shell: true, encoding: 'utf8' }

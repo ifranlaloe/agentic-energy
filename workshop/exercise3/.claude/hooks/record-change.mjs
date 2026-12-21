@@ -29,6 +29,6 @@ if (planSlug) {
   process.exit(0)
 }
 
-if (path.startsWith('docs/plans/')) process.exit(0)
+if (path.startsWith('docs/plans/') || !existsSync(ACTIVE_PLAN)) process.exit(0)
 
-recordChange(existsSync(ACTIVE_PLAN) ? readFileSync(ACTIVE_PLAN, 'utf8').trim() : 'unplanned')
+recordChange(readFileSync(ACTIVE_PLAN, 'utf8').trim())

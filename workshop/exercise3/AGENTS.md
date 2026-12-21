@@ -65,4 +65,3 @@ Styling uses Tailwind CSS v4. Brand colours are defined as `brand-*` (e.g. `bg-b
 - Each skill appends its section to one plan per change, `docs/plans/<slug>.md`. Quality bars are in `docs/standards/`.
 - Stop for the user once: the functional review in `2-design-solution`, with questions about what the customer sees or does. Never stop for approval and never ask a technical question. Choose the safest option that meets the request and record the decision in the plan.
 - Change files with the Edit and Write tools, not shell commands.
-- Never use `git`. It is denied.

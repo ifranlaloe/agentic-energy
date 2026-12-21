@@ -22,7 +22,7 @@ The agent plans and designs the change, then asks you a few questions about what
 | Layer | File | What it does |
 |---|---|---|
 | Context | `AGENTS.md` | Project layout, engineering rules and the instruction to decide instead of ask |
-| Permissions | `.claude/settings.json` | Build, test, format and the skill scripts run without prompts. `git` and edits to the harness and standards are denied. The session runs on Sonnet |
+| Permissions | `.claude/settings.json` | Build, test, format and the skill scripts run without prompts. Edits to the harness and standards are denied. The session runs on Sonnet |
 | Hooks | `.claude/hooks/` | `typecheck.mjs` typechecks every TypeScript edit. `record-change.mjs` logs every changed file. `run-gates.mjs` reruns the gates when the agent stops and sends it back if they fail |
 | Skills | `.claude/skills/` | One skill per SDLC phase plus `deliver-feature`, which runs them all. See [SKILLS.md](SKILLS.md) |
 | Subagents | `.claude/agents/` | `security-reviewer` and `test-auditor` check the work in their own context on Opus, a different model than the builder. Without Opus access, set `model: inherit` |
