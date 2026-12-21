@@ -85,6 +85,16 @@ WCAG 2.4.7 and 2.4.11. Press Tab once with `browser_press_key` so the browser is
 }
 ```
 
+## Screenshots
+
+Evidence for people. The numbers above stay the proof. On every route in scope, at 1280 by 800 and again at 390 by 844, once the page shows its data, call `browser_take_screenshot` with `fullPage: true` and this `filename`:
+
+```
+docs/playwright/<slug>-<route>-<width>.png
+```
+
+`<route>` is the path without slashes and `home` for `/`, so `/insights` at 390 wide is `docs/playwright/energy-insights-insights-390.png`. Take `/login` while logged out.
+
 ## Keyboard only
 
 Drive the main flow of each acceptance criterion that a customer can see, with `browser_press_key` and `browser_type` only, never `browser_click`. Tab to each control, type, press Enter or Space to activate. Pass when every step works and focus never gets trapped. Fail with the step that needed the mouse.

@@ -14,18 +14,18 @@ metadata:
 Measurements, not opinions. `4-verify-tests` proves behaviour in jsdom. This phase opens the change in Chrome and settles the accessibility rows that jsdom cannot see. It never edits code. Fixes go back through `3-build-feature`.
 
 - Entry: the plan's Design lists a page the change adds or touches. With no UI change, append a Browser check section that says "Not applicable: no UI change" and stop.
-- Exit: a Browser check section with a result for each browser item on each page in scope.
+- Exit: a Browser check section with a result for each browser item on each page in scope, and a screenshot per page and width in `docs/playwright/`.
 
 ## Procedure
 
 1. The browser comes from the Playwright MCP server in `.mcp.json`. If its tools are missing, record every item as Not checked with that reason and continue. Never install anything during the run.
 2. Delegate to the `browser-checker` subagent with the slug, or use the run the orchestrator already started. It runs in its own context on a different model than the builder, and measures with the snippets in `references/browser-checks.md`.
-3. Do not take a Fail on trust. Reproduce each one with the same snippet and keep it only when the numbers match. Start the app with `scripts/serve.mjs` and stop it with `scripts/serve.mjs stop`.
-4. Append `assets/browser-check-section.md` to `docs/plans/<slug>.md` and fill it with the checker's results. Do not edit other sections.
+3. Check that every screenshot the report names exists in `docs/playwright/`. Do not take a Fail on trust. Reproduce each one with the same snippet and keep it only when the numbers match. Start the app with `scripts/serve.mjs` and stop it with `scripts/serve.mjs stop`.
+4. Append `assets/browser-check-section.md` to `docs/plans/<slug>.md` and fill it with the checker's results, linking each screenshot. Do not edit other sections.
 
 ## Gotchas
 
-- A Pass needs a measurement. "Looks fine" is Not checked.
+- A Pass needs a measurement. "Looks fine" is Not checked. A screenshot is for people and never replaces one.
 - Contrast over a gradient or an image cannot be measured. Record it as Not checked with the element, not as Pass.
 - Judge what the change adds or touches. Record a failure on an untouched page or component as a Pre-existing note. It never blocks release.
 - The browser can open only `http://localhost:5199`. The checker starts and stops its own server there, so it never collides with your `npm run dev`.
