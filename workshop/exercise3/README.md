@@ -21,7 +21,7 @@ As a customer, I want to log in and see only my own contract, so that my details
 Done when:
 - the fake API is replaced by a small backend that runs next to the app with `npm run dev`
 - every action I take is checked on the backend
-- the security findings in `docs/reviews/2026-12-21-code-review.md` are fixed
+- the security findings in `docs/reviews/exercise3-baseline-review.md` are fixed
 - there is a demo customer I can log in with, and you tell me the login
 ```
 
