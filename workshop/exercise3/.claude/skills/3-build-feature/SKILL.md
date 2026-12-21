@@ -59,7 +59,7 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - Client tests mock `src/lib/api.ts` with `vi.mock` and use `findBy*` queries. Backend tests call the app through `src/server/testing/apiTestClient.ts`. Never sleep.
 - Assert on behaviour, not implementation. No whole-page snapshots.
 - Never throw in a test. Use assertions. Never commit `.only` or `.skip`.
-- Never write a credential as a string literal in a test. The security scan flags it. Keep demo credentials in one shared fixture, such as `src/test/demoCustomer.ts`, and import it.
+- Demo credentials in tests are fine: the security scan skips test files. Keep them in one shared fixture, such as `src/test/demoCustomer.ts`, and never in production code.
 - Each test sets up its own state and uses meaningful data such as `emma@example.com`.
 - Do not write tests for coverage alone.
 

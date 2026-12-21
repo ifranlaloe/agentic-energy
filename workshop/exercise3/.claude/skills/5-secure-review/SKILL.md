@@ -28,7 +28,7 @@ Find real defects and prove them with a run, not an opinion. Never edit producti
 3. Walk every row of `references/asvs-checklist.md` against the scoped code. Record Pass, Fail or Not applicable, with `file:line` evidence.
 4. Dependencies: run `npm audit --omit=dev`. If the registry is unreachable, record "not run". Review any dependency added in the build log.
 5. Privacy: list each personal data field, where it flows, whether it is stored, and whether it is logged.
-6. Delegate the attack to the `security-reviewer` subagent with the slug and your leads. It runs in its own context on a different model than the builder, and proves each finding with a failing `[SEC-n]` test.
+6. Delegate the attack to the `security-reviewer` subagent with the slug and your leads, or use the run the orchestrator already started. It runs in its own context on a different model than the builder, and proves each finding with a failing `[SEC-n]` test.
 7. Verify each finding yourself. Run its proof with `npm test -- <file>`, or rerun its command. Keep it only when the output shows the failure and you can state what the attacker does and gains. Discard anything you cannot show.
 8. Rate each finding with `docs/standards/severity.md`. Add the CWE and a concrete fix.
 9. Append `assets/security-review-section.md` to `docs/plans/<slug>.md` and fill it. Do not edit other sections. Verdict is Pass only with no open Critical, High or Medium finding. Low findings may stay open.

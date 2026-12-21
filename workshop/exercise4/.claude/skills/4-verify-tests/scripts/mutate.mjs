@@ -1,12 +1,24 @@
-import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { spawn } from 'node:child_process'
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { availableParallelism, tmpdir } from 'node:os'
 import { basename, join, resolve, sep } from 'node:path'
 
 const FIELDS = ['criterion', 'file', 'find', 'replace', 'test']
 const EXCLUDED = new Set(['node_modules', 'dist', '.git', '.claude', 'docs'])
+const CACHE_DIRS = new Set(['.vite', '.vitest', '.cache'])
+const MAX_WORKERS = 4
 const ANSI = /\u001b\[[0-9;]*m/g
 const FAILED_TESTS = /^\s*Tests\s+\d+ failed/m
+const FAILED_FILE = /^\s*FAIL\s+(\S+)/gm
 const root = process.cwd()
 const vitest = join(root, 'node_modules', 'vitest', 'vitest.mjs')
 
@@ -34,22 +46,38 @@ const readMutations = () => {
   return valid ? mutations : fail('the mutation list must be a non-empty array of complete entries')
 }
 
+const linkDependencies = (scratch) => {
+  const modules = join(scratch, 'node_modules')
+  mkdirSync(modules)
+  readdirSync(join(root, 'node_modules'))
+    .filter((entry) => !CACHE_DIRS.has(entry))
+    .forEach((entry) => symlinkSync(join(root, 'node_modules', entry), join(modules, entry)))
+}
+
 const createScratchCopy = () => {
   const scratch = mkdtempSync(join(tmpdir(), 'northwind-mutate-'))
   cpSync(root, scratch, { recursive: true, filter: (source) => !EXCLUDED.has(basename(source)) })
-  symlinkSync(join(root, 'node_modules'), join(scratch, 'node_modules'), 'dir')
+  linkDependencies(scratch)
   return scratch
 }
 
-const runTests = (scratch, testFiles) => {
-  const run = spawnSync(process.execPath, [vitest, 'run', ...testFiles.split(/\s+/)], {
-    cwd: scratch,
-    encoding: 'utf8',
-    env: { ...process.env, NO_COLOR: '1', VITE_CONFIG_NATIVE_IGNORE_WARNING: 'true' },
+const runTests = (scratch, testFiles) =>
+  new Promise((finish) => {
+    const child = spawn(process.execPath, [vitest, 'run', ...testFiles], {
+      cwd: scratch,
+      env: { ...process.env, NO_COLOR: '1', VITE_CONFIG_NATIVE_IGNORE_WARNING: 'true' },
+    })
+    let output = ''
+    const collect = (chunk) => {
+      output += chunk
+    }
+    child.stdout.on('data', collect)
+    child.stderr.on('data', collect)
+    child.on('error', (error) => finish({ passed: false, output: `Error: ${error.message}` }))
+    child.on('close', (status) =>
+      finish({ passed: status === 0, output: output.replace(ANSI, '') })
+    )
   })
-  const output = `${run.stdout ?? ''}${run.stderr ?? ''}`.replace(ANSI, '')
-  return { passed: run.status === 0, output }
-}
 
 const evidenceOf = ({ passed, output }) => {
   const lines = output.split('\n').map((line) => line.trim())
@@ -82,16 +110,34 @@ const applyMutation = (scratch, { file, find, replace }) => {
   return { restore: () => writeFileSync(target, original) }
 }
 
-const runMutation = (scratch, mutation) => {
+const runMutation = async (scratch, mutation) => {
   const { error, restore } = applyMutation(scratch, mutation)
   if (error) return { ...mutation, result: 'ERROR', evidence: error }
-  const run = runTests(scratch, mutation.test)
+  const run = await runTests(scratch, mutation.test.split(/\s+/))
   restore()
   return { ...mutation, result: resultOf(run), evidence: evidenceOf(run) }
 }
 
-const failingBaselines = (scratch, mutations) =>
-  [...new Set(mutations.map(({ test }) => test))].filter((test) => !runTests(scratch, test).passed)
+const failingBaseline = async (scratch, mutations) => {
+  const files = [...new Set(mutations.flatMap(({ test }) => test.split(/\s+/)))]
+  const run = await runTests(scratch, files)
+  if (run.passed) return []
+  const failed = [...new Set([...run.output.matchAll(FAILED_FILE)].map((match) => match[1]))]
+  return failed.length > 0 ? failed : [evidenceOf(run)]
+}
+
+const runAll = async (scratches, mutations) => {
+  const outcomes = new Array(mutations.length)
+  let next = 0
+  const work = async (scratch) => {
+    while (next < mutations.length) {
+      const index = next++
+      outcomes[index] = await runMutation(scratch, mutations[index])
+    }
+  }
+  await Promise.all(scratches.map(work))
+  return outcomes
+}
 
 const cell = (text) => text.replaceAll('|', '\\|').replaceAll('\n', ' ')
 
@@ -111,20 +157,20 @@ const report = (outcomes) => {
   return count('caught') === outcomes.length ? 0 : 1
 }
 
-const main = () => {
+const main = async () => {
   const mutations = readMutations()
-  const scratch = createScratchCopy()
+  const workers = Math.min(MAX_WORKERS, availableParallelism(), mutations.length)
+  const scratches = Array.from({ length: workers }, createScratchCopy)
   try {
-    const failing = failingBaselines(scratch, mutations)
-    if (failing.length === 0)
-      return report(mutations.map((mutation) => runMutation(scratch, mutation)))
+    const failing = await failingBaseline(scratches[0], mutations)
+    if (failing.length === 0) return report(await runAll(scratches, mutations))
     console.error(
       `these test files fail before any mutation, fix them first: ${failing.join(', ')}`
     )
     return 2
   } finally {
-    rmSync(scratch, { recursive: true, force: true })
+    scratches.forEach((scratch) => rmSync(scratch, { recursive: true, force: true }))
   }
 }
 
-process.exitCode = main()
+process.exitCode = await main()
