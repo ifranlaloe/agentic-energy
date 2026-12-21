@@ -69,4 +69,4 @@ A test proves one acceptance criterion. Write it before the code, so it fails fi
 - A page that is not registered in `src/App.tsx` and linked from `SiteHeader` is unreachable.
 - A hook records every file you change in `docs/plans/<slug>.changed-files.txt`, and the security review and release check use that as their scope. Still list each file in the build log; a mismatch is flagged.
 - In a fix round, add a `### Fix round n` subsection to your build log with the failure, the cause and the change. Never rewrite earlier rows.
-- Do not add dependencies. Solve it with the existing stack and record the decision in the build log.
+- Use a library for a solved problem instead of writing it yourself. A safe library is well-maintained, widely used and has no open Critical or High advisory in `npm audit --omit=dev`. Pin its exact version and record the choice in the build log.

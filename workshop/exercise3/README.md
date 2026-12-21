@@ -9,20 +9,42 @@ npm install
 claude
 ```
 
-## Try it
+## Exercise
 
-Type one prompt and watch:
+### 1. Fix the foundation
 
-> Add a contact form that lets customers request a callback.
+Type this prompt:
 
-The agent plans and designs the change, then asks you a few questions about what the customer should see or do. After that it builds, tests, security-reviews, scores and release-checks the change by itself, then reports. Everything it decided is written to `docs/plans/`, in one file for this feature.
+> Replace the fake API with a small backend that runs next to the app with `npm run dev`. Customers log in and see only their own contract, and the backend checks every action they take. Fix the security findings in `docs/reviews/2026-12-21-code-review.md`. Seed one demo customer and tell me the login when you are done.
+
+The agent plans and designs the change, then asks you up to four questions about what the customer should see or do. Answer them. After that it builds, tests, security-reviews, scores and release-checks the change by itself, which takes a while.
+
+### 2. While it works, find the answers in the harness
+
+Look in the file or folder of the layer named in brackets. See the table below.
+
+1. [Context] What does the agent do instead of asking you a technical question?
+2. [Hooks] What runs after every edit? What runs when the agent tries to stop?
+3. [Permissions] Which files can the agent not edit, and why those?
+4. [Subagents] Which model reviews security and tests, and why not the one that builds?
+5. [Skills] What must a security finding have before it counts?
+6. [Skills] When does a test count as proof of an acceptance criterion?
+7. [Plans] Open `docs/plans/`. Which phase is the agent in now, and what has it decided without asking you?
+
+### 3. Add a feature
+
+When the agent reports, run `npm run dev`, log in as the demo customer and try the app. Then type:
+
+> Let customers submit their meter reading and see their reading history.
+
+Answer its questions again. Compare the second plan with the first.
 
 ## The harness
 
 | Layer | File | What it does |
 |---|---|---|
 | Context | `AGENTS.md` | Project layout, engineering rules and the instruction to decide instead of ask |
-| Permissions | `.claude/settings.json` | Build, test, format and the skill scripts run without prompts. Edits to the harness and standards are denied. The session runs on Sonnet |
+| Permissions | `.claude/settings.json` | Build, test, format and the skill scripts run without prompts. Edits to the standards and the harness-written files are denied. The session runs on Sonnet |
 | Hooks | `.claude/hooks/` | `typecheck.mjs` typechecks every TypeScript edit. `record-change.mjs` logs every changed file. `run-gates.mjs` reruns the gates when the agent stops and sends it back if they fail |
 | Skills | `.claude/skills/` | One skill per SDLC phase plus `deliver-feature`, which runs them all. See [SKILLS.md](SKILLS.md) |
 | Subagents | `.claude/agents/` | `security-reviewer` and `test-auditor` check the work in their own context on Opus, a different model than the builder. Without Opus access, set `model: inherit` |
@@ -31,7 +53,7 @@ The agent plans and designs the change, then asks you a few questions about what
 
 ## Where to look afterwards
 
-- `docs/plans/<feature>.md` shows every phase, every decision and every failed round.
+- `docs/plans/<feature>.md` shows every phase, every decision and every failed round, one file per prompt.
 - `docs/plans/<feature>.changed-files.txt` and `<feature>.gates.txt` were written by the harness, not the agent. Compare them with what the plan claims.
 - `src/` and the `*.test.*` files show what was built and proven.
 - `CHANGELOG.md` shows the release note.

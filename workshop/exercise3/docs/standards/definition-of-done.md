@@ -6,7 +6,7 @@ A change is done when every line below is true and the evidence is in the featur
 |---|---|---|
 | Requirements | Every acceptance criterion has an ID, and every ambiguity is recorded as a decision | Requirements section |
 | Design | Approach, alternatives and rollback recorded. A new pattern or cross-module data change has an ADR | Design section, `docs/adr/` |
-| Code | `npm run typecheck` and `npm run build` pass. Maintainability check reports no findings. No new dependency | `<slug>.gates.txt`, written by the harness |
+| Code | `npm run typecheck` and `npm run build` pass. Maintainability check reports no findings. Every new dependency is pinned, audited and justified | `<slug>.gates.txt`, written by the harness. Design and Build log sections for dependencies |
 | Tests | Every acceptance criterion has at least one test named with its ID. All tests pass | Test report section |
 | Security | No open Critical, High or Medium finding | Security review section |
 | Accessibility | Keyboard operation, labels, error announcement and focus are proven by tests. Items that need a browser or screen reader are listed as Not checked, and are known gaps, not failures | Test report section |
