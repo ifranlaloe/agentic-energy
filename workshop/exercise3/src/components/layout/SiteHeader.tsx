@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Zap, Menu, X } from 'lucide-react'
+import { AuthControl } from './AuthControl'
 
 const navItems = [
   { to: '/', label: 'Home', end: true },
@@ -8,6 +9,11 @@ const navItems = [
   { to: '/contract', label: 'My contract', end: false },
   { to: '/contact', label: 'Contact', end: false },
 ]
+
+const linkClass = 'px-3 py-2 rounded-lg text-sm font-medium transition-colors'
+const inactiveLinkClass = `${linkClass} text-slate-600 hover:text-slate-900 hover:bg-slate-50`
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? `${linkClass} bg-brand-50 text-brand-800` : inactiveLinkClass
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -27,21 +33,11 @@ export function SiteHeader() {
         {/* Desktop nav */}
         <nav className="hidden sm:flex items-center gap-1">
           {navItems.map(({ to, label, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-brand-50 text-brand-800'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`
-              }
-            >
+            <NavLink key={to} to={to} end={end} className={navLinkClass}>
               {label}
             </NavLink>
           ))}
+          <AuthControl className={inactiveLinkClass} />
         </nav>
 
         {/* Mobile menu toggle */}
@@ -63,17 +59,15 @@ export function SiteHeader() {
               to={to}
               end={end}
               onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-brand-50 text-brand-800'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`
-              }
+              className={navLinkClass}
             >
               {label}
             </NavLink>
           ))}
+          <AuthControl
+            className={`${inactiveLinkClass} text-left`}
+            onNavigate={() => setMobileOpen(false)}
+          />
         </nav>
       )}
     </header>

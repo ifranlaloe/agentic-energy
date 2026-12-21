@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, CardHeader, CardBody } from '../components/ui/Card'
@@ -5,6 +6,7 @@ import { Badge } from '../components/ui/Badge'
 import { Skeleton } from '../components/ui/Skeleton'
 import { useAsync } from '../lib/useAsync'
 import { getContract, getRecentUsage } from '../lib/api'
+import { MESSAGES } from '../data/messages'
 
 export function Contract() {
   const contractState = useAsync(getContract)
@@ -29,6 +31,15 @@ export function Contract() {
               <Skeleton className="h-10 w-1/3" />
             </div>
           </div>
+        )}
+
+        {contractState.status === 'error' && (
+          <p role="alert" className="text-sm text-red-700">
+            {MESSAGES.contractUnavailable}{' '}
+            <Link to="/login" className="font-medium underline">
+              Log in again
+            </Link>
+          </p>
         )}
 
         {contractState.status === 'success' && (

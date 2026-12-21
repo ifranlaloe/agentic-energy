@@ -1,4 +1,5 @@
-export type PlanKey = 'flex' | 'zeker' | 'groen'
+export const PLAN_KEYS = ['flex', 'zeker', 'groen'] as const
+export type PlanKey = (typeof PLAN_KEYS)[number]
 export type PlanColour = 'amber' | 'blue' | 'emerald'
 
 export interface Offer {
