@@ -53,7 +53,7 @@ Styling uses Tailwind CSS v4. Brand colours are defined as `brand-*` (e.g. `bg-b
 
 - Reuse components from `src/components/ui/` before creating new ones.
 - Put new files where they belong: pages in `src/pages/`, feature components in `src/components/<feature>/`, utilities in `src/lib/`.
-- Do not reinvent solved problems, especially authentication, password hashing, sessions and validation. Use a well-maintained library, pin its exact version and record the choice in the plan.
+- Do not reinvent solved problems, especially authentication, password hashing, sessions and validation. Use a well-maintained library that the `dependency-reviewer` approves, pin its exact version and record the choice in the plan.
 - Keep all data access behind `src/lib/api.ts`.
 - Validate and sanitise every user input before it is stored or rendered.
 - Every acceptance criterion has a test named `[AC-n] behaviour`.
