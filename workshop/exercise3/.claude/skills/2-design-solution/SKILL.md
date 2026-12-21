@@ -35,7 +35,7 @@ Progress:
    - Never ask a technical question: components, state, validation, libraries and file layout are yours to decide.
    - If there is nothing functional to ask, do not ask. Record "No functional choices" and continue.
    - When an answer changes a criterion or the scope, run `1-plan-requirements` again to append a new round before you continue.
-4. Decide by this rule: pick the option that meets every criterion and non-functional requirement with the fewest files, no new dependency and the easiest rollback. Break ties toward the safer option. The user's functional answers are fixed inputs, not options to weigh.
+4. Decide by this rule: pick the option that meets every criterion and non-functional requirement with the fewest files, an established library over hand-written code for a solved problem, and the easiest rollback. Break ties toward the safer option. The user's functional answers are fixed inputs, not options to weigh.
 5. Append `assets/design-section.md` to `docs/plans/<slug>.md` and fill every subsection, including the user's answers under Functional review. Do not edit other sections. Run the threat pass from `references/stride-quick-pass.md` for the security and privacy subsection.
 6. Write an ADR in `docs/adr/` when the design introduces a new pattern, changes a data shape used by more than one module, or makes a security-relevant choice. Use `assets/adr-template.md` with `Status: Accepted`. The number is the highest existing one plus one.
 7. Self-check:
@@ -47,7 +47,7 @@ Progress:
 
 ## Gotchas
 
-- Do not design in a new dependency. The existing stack covers most features, including testing.
+- Use a well-maintained library for solved problems such as authentication, password hashing, sessions and validation. Name it, pin its exact version and record why in the design.
 - Keep all data access behind `src/lib/api.ts`. Replacing the fake API with real HTTP should then touch one file.
 - `Field` renders its `error` text but sets neither `aria-invalid` nor `aria-describedby`. A design that adds validation must change `Field`, and `Field` is shared. List every page that uses it under risks.
 - `useAsync` runs once on mount. It does not suit submit actions. Design an explicit submit handler with a submitting state instead of reusing it.

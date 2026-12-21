@@ -29,6 +29,7 @@ There is one human checkpoint. In the design, the harness asks at most four ques
 | The human sets the product direction | The functional review in `2-design-solution`. Answers are recorded in the Design section |
 | Tests are audited by someone else | `test-auditor` runs in its own context on Opus, the builder on Sonnet |
 | Security findings are proven, not argued | `security-reviewer` (Opus) proves each finding with a failing `[SEC-n]` test |
+| New libraries are vetted by someone else | `dependency-reviewer` (Opus) checks each package before it is installed. The builder installs only on Approve, pins the exact version and runs `npm audit` |
 | Review scope is complete | A hook records every changed file. The builder's log is cross-checked against it |
 | Gates really ran | A Stop hook reruns the gates and writes `<slug>.gates.txt`. A failure sends the agent back |
 | Skipped tests do not count | `trace.mjs` needs `[AC-n]` in a test title and fails on `.skip`, `.only`, `.todo` and `.fails` |
