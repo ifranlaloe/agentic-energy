@@ -45,7 +45,7 @@ It is used as a workshop exercise. Do not treat it as a production system.
 ## How data works
 
 The backend is an Express app on the Vite dev server under `/api`, mounted by `src/server/vitePlugin.ts`. It runs only with `npm run dev`. There is no separate server process and no database.
-Seed data is in `src/server/data/customers.ts`: two customers, each with a contract and six months of usage (kWh and cost). Offers come from `src/data/offers.ts`. The store (`src/server/store.ts`) keeps everything in memory, so a restart resets it.
+Seed data is in `src/server/data/customers.ts`: two customers, each with a contract, six months of recent usage (kWh and cost) and a longer monthly `history` that includes the year: 24 months for the demo customer, 8 for the second. `/api/usage` serves the recent six. No endpoint serves the history yet. Offers come from `src/data/offers.ts`. The store (`src/server/store.ts`) keeps everything in memory, so a restart resets it.
 Customers log in with email and password. Sessions live on the server behind a cookie. Every customer route takes the customer id from the session, never from the request.
 The browser reaches the backend only through `src/lib/api.ts`. To add data or an endpoint, change the seed, the store and `src/server/routes.ts`, then add a function to `api.ts`.
 Demo login: `demo@northwind.example` / `Northwind-Demo-2026`.
