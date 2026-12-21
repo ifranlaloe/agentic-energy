@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--headless",
+        "--browser",
+        "chromium",
+        "--isolated",
+        "--output-dir",
+        ".claude/state/playwright",
+        "--allowed-origins",
+        "http://localhost:5199",
+        "--viewport-size",
+        "1280x800"
+      ]
+    }
+  }
+}

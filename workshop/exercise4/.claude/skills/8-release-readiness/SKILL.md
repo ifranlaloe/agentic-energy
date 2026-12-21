@@ -35,7 +35,7 @@ Give an honest verdict and say how to fix every blocker.
 - Ready: every gate passes and every row of the definition of done passes.
 - Not ready: anything else. List each blocker with the fix.
 
-A gate that did not run, including `NOT CONFIGURED`, is a failure. Accessibility items listed as Not checked in the Test report are known gaps, not failures.
+A gate that did not run, including `NOT CONFIGURED`, is a failure. Accessibility items listed as Not checked in the Test report or the Browser check are known gaps, not failures. A Fail in the Browser check is a blocker.
 
 ## Gotchas
 

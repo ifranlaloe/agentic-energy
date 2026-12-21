@@ -17,6 +17,7 @@ The `test-auditor` also leaves `<slug>.mutations.json` here, the list of mutatio
 | Design | `2-design-solution` | Every criterion mapped to files. Functional choices answered by the user |
 | Build log | `3-build-feature` | Maintainability check clean and tests passing |
 | Test report | `4-verify-tests` | Every criterion traced to a passing test |
+| Browser check | `4b-verify-in-browser` | No Fail on a page the change touches |
 | Security review | `5-secure-review` | No open Critical, High or Medium |
 | Scorecard | `6-verify-scorecard` | Informs the verdict |
 | Runbook | `7-operate-runbook` | Every failure mode complete |
