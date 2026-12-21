@@ -20,7 +20,7 @@ As a customer, I want to log in and see only my own contract, so that my details
 
 Done when:
 - every action I take is checked on the backend
-- the security findings in `docs/reviews/exercise3-baseline-review.md` are fixed
+- the security findings in `docs/reviews/exercise3-baseline-review.md` are fixed. The review predates the backend, so skip the findings about the fake API
 - there is a demo customer I can log in with, and you tell me the login
 ```
 
