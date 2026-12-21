@@ -44,6 +44,6 @@ There is one human checkpoint. In the design, the harness asks at most four ques
 ## How each skill is built
 
 - `SKILL.md` holds the procedure and gotchas. Detail loads on demand from `references/` and `assets/`.
-- Scripts in `scripts/` do the deterministic checks: requirements validation, maintainability, security scan, test traceability and release gates. They are Node scripts, so they run on Windows and macOS.
+- Scripts in `scripts/` do the deterministic checks: requirements validation, maintainability, security scan, test traceability, mutation checks and release gates. They are Node scripts, so they run on Windows and macOS.
 - Every skill has entry and exit criteria and an automated check.
 - A check that did not run counts as failed.
