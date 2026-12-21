@@ -1,0 +1,51 @@
+{
+  "defaultMode": "acceptEdits",
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev*)",
+      "Bash(npm run build*)",
+      "Bash(npm run preview*)",
+      "Bash(npm run typecheck*)",
+      "Bash(npm run format*)",
+      "Bash(npm test*)",
+      "Bash(npm audit*)",
+      "Bash(npm view*)",
+      "Bash(find src*)",
+      "Bash(node .claude/skills/*)"
+    ],
+    "deny": [
+      "Edit(docs/standards/**)",
+      "Edit(docs/plans/*.changed-files.txt)",
+      "Edit(docs/plans/*.gates.txt)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/typecheck.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/record-change.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/run-gates.mjs",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
