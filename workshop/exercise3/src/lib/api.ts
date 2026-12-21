@@ -1,55 +1,29 @@
-import type { Offer, PlanKey } from '../data/offers'
+/**
+ * Fake in-process API client.
+ *
+ * Returns typed data with a short delay to simulate network behaviour.
+ * There is no server – all data lives in src/data/.
+ */
+import type { Offer } from '../data/offers'
 import type { Contract } from '../data/contract'
 import type { UsageMonth } from '../data/usage'
-import type { ContactMessage, Credentials } from './validation'
+import { offers as offersData } from '../data/offers'
+import { contract as contractData } from '../data/contract'
+import { recentUsage as usageData } from '../data/usage'
 
-const API_BASE = '/api'
-const JSON_HEADERS = { 'Content-Type': 'application/json' }
+const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-export class ApiError extends Error {
-  constructor(readonly status: number) {
-    super(`Request failed with status ${status}`)
-  }
+export async function getOffers(): Promise<Offer[]> {
+  await delay(250)
+  return offersData
 }
 
-export const isApiErrorWithStatus = (error: unknown, status: number): boolean =>
-  error instanceof ApiError && error.status === status
-
-async function request(path: string, init?: RequestInit): Promise<Response> {
-  const response = await fetch(`${API_BASE}${path}`, { credentials: 'same-origin', ...init })
-  if (!response.ok) throw new ApiError(response.status)
-  return response
+export async function getContract(): Promise<Contract> {
+  await delay(200)
+  return contractData
 }
 
-async function getJson<T>(path: string): Promise<T> {
-  const response = await request(path)
-  return (await response.json()) as T
-}
-
-const send = (method: 'POST' | 'DELETE', path: string, body: object = {}) =>
-  request(path, { method, headers: JSON_HEADERS, body: JSON.stringify(body) })
-
-export const getOffers = () => getJson<Offer[]>('/offers')
-
-export const getContract = () => getJson<Contract>('/contract')
-
-export const getRecentUsage = () => getJson<UsageMonth[]>('/usage')
-
-export const getSession = () => getJson<{ authenticated: boolean }>('/session')
-
-export async function logIn(credentials: Credentials): Promise<void> {
-  await send('POST', '/session', credentials)
-}
-
-export async function logOut(): Promise<void> {
-  await send('DELETE', '/session')
-}
-
-export async function switchPlan(plan: PlanKey): Promise<Contract> {
-  const response = await send('POST', '/contract/plan', { plan })
-  return (await response.json()) as Contract
-}
-
-export async function sendContactMessage(message: ContactMessage): Promise<void> {
-  await send('POST', '/contact', message)
+export async function getRecentUsage(): Promise<UsageMonth[]> {
+  await delay(200)
+  return usageData
 }

@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, type AriaAttributes, type HTMLAttributes } from 'react'
+import { type HTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
 interface FieldProps extends HTMLAttributes<HTMLDivElement> {
@@ -9,26 +9,14 @@ interface FieldProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function Field({ label, htmlFor, error, hint, children, className, ...props }: FieldProps) {
-  const errorId = error && htmlFor ? `${htmlFor}-error` : undefined
-  const control = isValidElement<AriaAttributes>(children)
-    ? cloneElement(children, {
-        'aria-invalid': error ? true : undefined,
-        'aria-describedby': errorId,
-      })
-    : children
-
   return (
     <div className={cn('flex flex-col gap-1.5', className)} {...props}>
       <label htmlFor={htmlFor} className="text-sm font-medium text-slate-700">
         {label}
       </label>
-      {control}
+      {children}
       {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && (
-        <p id={errorId} className="text-xs text-red-600">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   )
 }

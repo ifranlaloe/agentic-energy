@@ -1,10 +1,19 @@
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { useState } from 'react'
+import { Mail, Phone, MapPin, Clock, CheckCircle } from 'lucide-react'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, CardHeader, CardBody } from '../components/ui/Card'
-import { ContactForm } from '../components/contact/ContactForm'
+import { Button } from '../components/ui/Button'
+import { Field, inputClass, textareaClass, selectClass } from '../components/ui/Field'
 
 export function Contact() {
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
   return (
     <div className="bg-slate-50 min-h-screen">
       <Container className="py-8">
@@ -53,7 +62,75 @@ export function Contact() {
               <h2 className="text-lg font-semibold text-slate-900">Send us a message</h2>
             </CardHeader>
             <CardBody>
-              <ContactForm />
+              {submitted ? (
+                <div className="py-10 text-center">
+                  <CheckCircle className="h-12 w-12 text-emerald-500 mx-auto mb-3" />
+                  <p className="font-semibold text-slate-900 text-lg">Message sent</p>
+                  <p className="text-slate-500 mt-1 text-sm">
+                    We'll get back to you within one business day.
+                  </p>
+                  <button
+                    className="mt-5 text-sm text-brand-600 hover:underline"
+                    onClick={() => setSubmitted(false)}
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Field label="First name" htmlFor="first-name">
+                      <input
+                        id="first-name"
+                        type="text"
+                        placeholder="Emma"
+                        className={inputClass}
+                      />
+                    </Field>
+                    <Field label="Last name" htmlFor="last-name">
+                      <input
+                        id="last-name"
+                        type="text"
+                        placeholder="van der Berg"
+                        className={inputClass}
+                      />
+                    </Field>
+                  </div>
+
+                  <Field label="Email address" htmlFor="email">
+                    <input
+                      id="email"
+                      type="email"
+                      placeholder="emma@example.com"
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  <Field label="Subject" htmlFor="subject">
+                    <select id="subject" className={selectClass} defaultValue="">
+                      <option value="" disabled>
+                        Choose a subject…
+                      </option>
+                      <option>Question about my bill</option>
+                      <option>Switching plans</option>
+                      <option>Moving home</option>
+                      <option>Meter reading</option>
+                      <option>Other</option>
+                    </select>
+                  </Field>
+
+                  <Field label="Message" htmlFor="message">
+                    <textarea
+                      id="message"
+                      rows={4}
+                      placeholder="How can we help you?"
+                      className={textareaClass}
+                    />
+                  </Field>
+
+                  <Button type="submit">Send message</Button>
+                </form>
+              )}
             </CardBody>
           </Card>
         </div>

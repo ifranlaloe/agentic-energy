@@ -1,12 +1,12 @@
 import { CheckCircle } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { Badge } from '../ui/Badge'
-import type { Offer, PlanColour, PlanKey } from '../../data/offers'
+import type { Offer, PlanColour } from '../../data/offers'
 
 interface OfferCardProps {
   offer: Offer
   selected?: boolean
-  onSelect?: (id: PlanKey) => void
+  onSelect?: (id: string) => void
   className?: string
 }
 
