@@ -8,6 +8,7 @@ import { Button } from '../components/ui/Button'
 import { SkeletonCard } from '../components/ui/Skeleton'
 import { OfferCard } from '../components/offers/OfferCard'
 import { ComparisonTable } from '../components/offers/ComparisonTable'
+import { PlanFinder } from '../components/offers/PlanFinder'
 import { useAsync } from '../lib/useAsync'
 import { getOffers } from '../lib/api'
 import type { PlanKey } from '../data/offers'
@@ -16,6 +17,11 @@ export function Offers() {
   const { status, data: offers } = useAsync(getOffers)
   const [selected, setSelected] = useState<PlanKey | null>(null)
   const [confirmed, setConfirmed] = useState(false)
+
+  const choosePlan = (planId: PlanKey) => {
+    setSelected(planId)
+    document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   if (confirmed && offers) {
     const plan = offers.find((o) => o.id === selected)!
@@ -77,7 +83,9 @@ export function Offers() {
 
         {status === 'success' && (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <PlanFinder offers={offers} onChoose={choosePlan} />
+
+            <div id="plans" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {offers.map((offer) => (
                 <OfferCard
                   key={offer.id}
