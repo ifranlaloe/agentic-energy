@@ -63,7 +63,7 @@ Open the harness and answer the questions below. The location column says where 
 | 7 | Skills | When does a test count as proof of an acceptance criterion? | `.claude/skills/` | The test phase has scripts. One of them reads test titles |
 | 8 | Standards | What does "done" require? | `docs/standards/` | Two short documents define the bar |
 | 9 | Plans | What has the agent decided without asking you? | `docs/plans/` | The agent keeps a notebook, one file per feature. It appears about a minute into the run |
-| 10 | All | Which layer would you remove first to make the run faster? | None | Ask what each layer in the harness table protects you from |
+| 10 | All | Which part of the harness would you remove first to make the run faster? | None | Ask what each layer in the harness table protects you from |
 
 ## Investigate the evidence
 
