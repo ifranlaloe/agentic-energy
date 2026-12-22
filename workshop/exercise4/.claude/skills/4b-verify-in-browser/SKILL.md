@@ -23,6 +23,14 @@ Measurements, not opinions. `4-verify-tests` proves behaviour in jsdom. This pha
 3. Check that every screenshot the report names exists in `docs/playwright/`. Do not take a Fail on trust. Reproduce each one with the same snippet and keep it only when the numbers match. Start the app with `scripts/serve.mjs` and stop it with `scripts/serve.mjs stop`.
 4. Append `assets/browser-check-section.md` to `docs/plans/<slug>.md` and fill it with the checker's results, linking each screenshot. Do not edit other sections.
 
+## Later rounds
+
+When a fix has gone back through `3-build-feature`, re-check only what failed:
+
+- Send the `browser-checker` the open failures as they were recorded, each with its id, route, width, element, and measured and required value. Never tighten one or add a check of your own. It re-measures exactly those and runs the regression pass from `references/browser-checks.md`.
+- A failure that the regression pass finds means the fix broke something. If a measurement passes but the problem the item describes is still visible, the checker reports that as a note. A note starts no new round. Record it as a known gap.
+- Append `## Browser check (round n)` with the re-checked items and the regression result. For the rest, write "Passed in round 1, not re-measured".
+
 ## Gotchas
 
 - A Pass needs a measurement. "Looks fine" is Not checked. A screenshot is for people and never replaces one.

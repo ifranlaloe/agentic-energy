@@ -93,7 +93,11 @@ Evidence for people. The numbers above stay the proof. On every route in scope, 
 docs/playwright/<slug>-<route>-<width>.png
 ```
 
-`<route>` is the path without slashes and `home` for `/`, so `/insights` at 390 wide is `docs/playwright/energy-insights-insights-390.png`. Take `/login` while logged out.
+`<route>` is the path without slashes and `home` for `/`, so `/insights` at 390 wide is `docs/playwright/energy-insights-insights-390.png`. Take `/login` while logged out. On a re-check add `-round<n>`, such as `energy-insights-insights-390-round2.png`, so the earlier screenshots stay.
+
+## Regression pass
+
+After a fix, run the touch target, contrast and focus snippets and the console check once on every route in scope, at 1280 by 800 and at 390 by 844. No keyboard walk and no screenshots. It catches a fix that broke something that passed before, in a few calls per route.
 
 ## Keyboard only
 
