@@ -2,12 +2,12 @@
 
 The same Northwind app as before, now with a harness around the agent and a small backend that serves one fixed customer, without login. The model is unchanged. The harness makes the safe, best-practice decisions for you.
 
-## Quick start
+## Starting the agent
 
-```bash
-npm install
-claude
-```
+1. Open a terminal in the `agentic-energy` folder.
+2. Go to the exercise folder: `cd workshop/exercise3`
+3. Install the dependencies: `npm install`
+4. Start the agent: `claude`
 
 ## Exercise
 
@@ -26,29 +26,17 @@ Done when:
 
 The agent plans and designs the change, then asks you up to four questions about what the customer should see or do. Answer them. After that it builds, tests, security-reviews, scores and release-checks the change by itself, which takes a while.
 
-### 2. While it works, find the answers in the harness
+Watch the terminal for three moments:
 
-Look in the file or folder of the layer named in brackets. See the table below.
+- the single stop where it asks you about what the customer sees or does. It never asks a technical question
+- the `test-auditor` and `security-reviewer` starting together. What is each one doing?
+- the Stop hook feedback when the agent tries to finish. Did the harness ever send it back?
 
-1. [Context] What does the agent do instead of asking you a technical question?
-2. [Hooks] What runs after every edit? What runs when the agent tries to stop?
-3. [Permissions] Which files can the agent not edit, and why those?
-4. [Subagents] Which subagents check the work, on which model, and why not the one that builds?
-5. [Skills] What must a security finding have before it counts?
-6. [Skills] When does a test count as proof of an acceptance criterion?
-7. [Plans] Open `docs/plans/`. Which phase is the agent in now, and what has it decided without asking you?
+### 2. While it works, discover the harness
 
-### 3. Add a feature
+The run takes 15 to 20 minutes. Use it to explore the harness: first the map, then the quiz.
 
-When the agent reports, run `npm run dev`, log in as the demo customer and try the app. Then type:
-
-```text
-As a customer, I want to submit my meter reading and see my reading history, so that I can keep track of how much energy I use.
-```
-
-Answer its questions again. Compare the second plan with the first.
-
-## The harness
+#### The harness
 
 | Layer | File | What it does |
 |---|---|---|
@@ -60,9 +48,33 @@ Answer its questions again. Compare the second plan with the first.
 | Standards | `docs/standards/` | Definition of done and severity scale that the skills gate against |
 | Tests | `package.json`, `vite.config.ts` | Vitest and Testing Library, already configured |
 
-## Where to look afterwards
+### Quiz
 
-- `docs/plans/<feature>.md` shows every phase, every decision and every failed round, one file per prompt.
-- `docs/plans/<feature>.changed-files.txt` and `<feature>.gates.txt` were written by the harness, not the agent. Compare them with what the plan claims.
-- `src/` and the `*.test.*` files show what was built and proven.
-- `CHANGELOG.md` shows the release note.
+Open the harness and answer the questions below. The location column says where to look and the hint says what to look for. For each answer, write one line and the file you found it in.
+
+| # | Layer | Question | Location | Hint |
+|---|---|---|---|---|
+| 1 | Context | How does the agent know when to start the feature delivery procedure? | `AGENTS.md`, `.claude/skills/` | One file tells it what to do with a request to build something. Every skill opens with a description of when to use it. Note the name of the skill it starts |
+| 2 | Skills | What does the procedure do when a phase fails? | `.claude/skills/` | The names are numbered, and one skill has the number 0 |
+| 3 | Hooks | What runs when the agent tries to stop? | `.claude/settings.json`, `.claude/hooks/` | Hooks hang on events: after a tool is used, and when the agent stops. Follow the second one to the checks it runs |
+| 4 | Permissions | Which files can the agent not edit? | `.claude/settings.json` | Look for the word `deny`, then ask why those files |
+| 5 | Subagents | Which subagents check the work? | `.claude/agents/` | One file per agent. The top of each file says what it is for and when it is used |
+| 6 | Skills | What must a security finding have before it counts? | `.claude/skills/`, `.claude/agents/` | Find the skill about security and the agent that does the attacking |
+| 7 | Skills | When does a test count as proof of an acceptance criterion? | `.claude/skills/` | The test phase has scripts. One of them reads test titles |
+| 8 | Standards | What does "done" require? | `docs/standards/` | Two short documents define the bar |
+| 9 | Plans | What has the agent decided without asking you? | `docs/plans/` | The agent keeps a notebook, one file per feature. It appears about a minute into the run |
+| 10 | All | Which layer would you remove first to make the run faster? | None | Ask what each layer in the harness table protects you from |
+
+## Investigate the evidence
+
+The agent's summary is a claim. The harness leaves evidence next to it. Check it yourself.
+
+| Open | Do this | You learn |
+|---|---|---|
+| `docs/plans/<feature>.md` | Find a decision the agent made without asking you. Would you have chosen differently? Look for a `(round 2)` section: which check sent the agent back? | What it decided, and what failed before it passed |
+| `docs/plans/<feature>.mutations.json` | Pick one entry. Apply its `find` and `replace` by hand, run `npm test -- <test file>`, then undo your change | A test fails, so the tests can fail |
+| a `*.security.test.ts` file | Read one `[SEC-n]` test and run it with `npm test -- <file>` | What an attacker cannot do, proven by a run |
+| `docs/plans/<feature>.gates.txt` and `<feature>.changed-files.txt` | The harness wrote both, not the agent. Compare the list with `git status --short`, ignoring `docs/plans/` | Whether the review scope was complete, and what the hooks can and cannot see |
+| `src/` and `CHANGELOG.md` | Skim the tests next to the code and read the release note | What shipped, and what it is tested against |
+
+Then discuss: which claim in the agent's summary would you still verify yourself, and which layer would you add so that you do not have to?
