@@ -1,5 +1,6 @@
 import type { Contract } from '../../data/contract'
-import type { UsageHistoryMonth, UsageMonth } from '../../data/usage'
+import type { UsageHistoryMonth, UsageMonth, UsageReading } from '../../data/usage'
+import { generateReadings } from './readings'
 
 export interface CustomerRecord {
   id: string
@@ -7,27 +8,17 @@ export interface CustomerRecord {
   passwordHash: string
   contract: Contract
   usage: UsageMonth[]
-  history: UsageHistoryMonth[]
+  readings: UsageReading[]
 }
 
 const RECENT_MONTHS = 6
+const DEMO_SEED = 1
+const SECOND_SEED = 2
 
-const recentUsage = (history: UsageHistoryMonth[]): UsageMonth[] =>
-  history.slice(-RECENT_MONTHS).map(({ month, kwh, cost }) => ({ month, kwh, cost }))
+const recentUsage = (months: UsageHistoryMonth[]): UsageMonth[] =>
+  months.slice(-RECENT_MONTHS).map(({ month, kwh, cost }) => ({ month, kwh, cost }))
 
-const demoHistory: UsageHistoryMonth[] = [
-  { month: 'Nov', year: 2023, kwh: 228, cost: 150 },
-  { month: 'Dec', year: 2023, kwh: 262, cost: 178 },
-  { month: 'Jan', year: 2024, kwh: 275, cost: 184 },
-  { month: 'Feb', year: 2024, kwh: 251, cost: 163 },
-  { month: 'Mar', year: 2024, kwh: 232, cost: 148 },
-  { month: 'Apr', year: 2024, kwh: 205, cost: 127 },
-  { month: 'May', year: 2024, kwh: 178, cost: 109 },
-  { month: 'Jun', year: 2024, kwh: 165, cost: 99 },
-  { month: 'Jul', year: 2024, kwh: 181, cost: 112 },
-  { month: 'Aug', year: 2024, kwh: 176, cost: 111 },
-  { month: 'Sep', year: 2024, kwh: 192, cost: 123 },
-  { month: 'Oct', year: 2024, kwh: 208, cost: 135 },
+const demoMonthlyTotals: UsageHistoryMonth[] = [
   { month: 'Nov', year: 2024, kwh: 236, cost: 156 },
   { month: 'Dec', year: 2024, kwh: 270, cost: 181 },
   { month: 'Jan', year: 2025, kwh: 281, cost: 160 },
@@ -42,7 +33,7 @@ const demoHistory: UsageHistoryMonth[] = [
   { month: 'Oct', year: 2025, kwh: 241, cost: 137 },
 ]
 
-const secondHistory: UsageHistoryMonth[] = [
+const secondMonthlyTotals: UsageHistoryMonth[] = [
   { month: 'Mar', year: 2025, kwh: 160, cost: 95 },
   { month: 'Apr', year: 2025, kwh: 148, cost: 88 },
   { month: 'May', year: 2025, kwh: 142, cost: 84 },
@@ -70,8 +61,8 @@ export const customers: readonly CustomerRecord[] = [
       estimatedMonthly: 129,
       meterNumber: 'EAN 871234567890123456',
     },
-    usage: recentUsage(demoHistory),
-    history: demoHistory,
+    usage: recentUsage(demoMonthlyTotals),
+    readings: generateReadings(demoMonthlyTotals, DEMO_SEED),
   },
   {
     id: 'cus_2b81e4',
@@ -89,7 +80,7 @@ export const customers: readonly CustomerRecord[] = [
       estimatedMonthly: 138,
       meterNumber: 'EAN 871234567890654321',
     },
-    usage: recentUsage(secondHistory),
-    history: secondHistory,
+    usage: recentUsage(secondMonthlyTotals),
+    readings: generateReadings(secondMonthlyTotals, SECOND_SEED),
   },
 ]
