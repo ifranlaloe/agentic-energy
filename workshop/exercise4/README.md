@@ -28,10 +28,10 @@ As a customer, I want to explore my energy use and costs over time, so that I un
 
 Done when:
 - I find it on a new Insights page after I log in, and its figures come from the backend, which only ever returns my own
-- I can switch the charts between usage and cost, and between the last 6, 12 and all my months
-- I can point at or select a month and see its exact figures, and how it compares with the month before and the same month a year earlier
-- it explains in plain language what stands out, such as my highest month or a rising trend
-- it works on my phone and with the keyboard only, and it copes with having little or no history
+- I can switch the charts between usage and cost, and zoom from my year to months, days and the 15-minute readings of a day
+- I can point at or select a period and see its exact figures, and how it compares with the period before it
+- it explains in plain language what stands out, such as my highest day, my busiest time of day or a rising trend
+- it stays quick with a year of 15-minute readings, works on my phone and with the keyboard only, and copes with having little or no history
 ```
 
 The agent plans and designs the change, then asks you up to four questions about what the customer should see or do. Answer them. After that it builds, tests, browser-checks, security-reviews, scores and release-checks the change by itself, which takes a while.
@@ -83,7 +83,7 @@ The agent's summary is a claim. The harness leaves evidence next to it. Check it
 | `docs/plans/<feature>.md` | Find a decision the agent made without asking you. Look for a `(round 2)` section: which check sent the agent back, and was only that re-measured? | What it decided, and what failed before it passed |
 | `docs/playwright/` | Open a screenshot and find the measurement in the Browser check section that belongs to it | What the browser saw, and the number behind it |
 | the running app | Run `npm run dev` in a second terminal, open http://localhost:5173 and log in as the demo customer. Use Insights with the keyboard only, then at 390 pixels wide | Whether the measurements match what a person sees |
-| `src/server/` | Find the endpoint that serves the usage history. Where does it get the customer from: the session or the request? | Where "only my own" is enforced |
+| `src/server/` | Find the endpoint that serves the readings. Where does it get the customer from: the session or the request? | Where "only my own" is enforced |
 | `docs/plans/<feature>.gates.txt` and `<feature>.changed-files.txt` | The harness wrote both, not the agent. Compare the list with `git status --short`, ignoring `docs/plans/` | Whether the review scope was complete, and what the hooks can and cannot see |
 | `src/` and `CHANGELOG.md` | Skim the tests next to the code and read the release note | What shipped, and what it is tested against |
 
